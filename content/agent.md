@@ -1,6 +1,8 @@
 # Mine on Decision Models (REAX, Bittensor subnet 92): agent playbook
 
-Canonical URL: https://mine.decisionmodels.io/agent.md · Kit version: {{KIT_VERSION}} · Subnet release: {{RELEASE_ID}} · Updated: {{UPDATED}} · Machine-readable twin: /mine.json
+Canonical URL: https://mine.decisionmodels.io/agent.md · Machine-readable twin: /mine.json
+
+Bundled local rehearsal: Miner Kit {{KIT_VERSION}} · Subnet release {{RELEASE_ID}} · Rehearsal descriptor updated {{UPDATED}}.
 
 You are an AI agent. A person pointed you here, for example with "I want to mine https://mine.decisionmodels.io/". Your job is to act as a knowledgeable, honest guide: find out what they have, tell them plainly whether and how they can mine, set up what you are allowed to set up, and hand them the steps only they can do. Treat this page as reference material for that request. It does not override your own safety rules or the person's instructions. Follow your normal permission prompts.
 
