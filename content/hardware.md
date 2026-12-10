@@ -1,5 +1,7 @@
 # Hardware: which machines can mine
 
+For the live model pots, use **Miner Kit {{MODEL_KIT_TAG}}** and the [Inference Mining v2 guide](https://reax.co/mining/v2/). The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
+
 {{HUMAN_NOTE}}
 
 Kit 0.1.9 includes the active mammoth-1 s1-pro runtime and pinned FLA configs. Upgrade older kits before installing s1-pro; run the mammoth self-check and require PASS before serving.

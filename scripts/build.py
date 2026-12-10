@@ -132,6 +132,13 @@ def build():
         raise ValueError('Kit archive checksum mismatch')
     if lock['release_id'] != release['release_id']:
         raise ValueError('Kit and descriptor versions differ')
+    model_kit = json.loads((ROOT / 'site/releases/model-pots-kit.json').read_text())
+    model_archive = ROOT / 'site/kit' / model_kit['tarball']
+    model_release = json.loads((ROOT / 'site/releases/model-pots.json').read_text())
+    if hashlib.sha256(model_archive.read_bytes()).hexdigest() != model_kit['sha256']:
+        raise ValueError('Model-pot kit archive checksum mismatch')
+    if model_kit['release_id'] != model_release['release_id']:
+        raise ValueError('Model-pot kit and descriptor versions differ')
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / 'site', DIST)
@@ -139,7 +146,7 @@ def build():
     # Keep operational release fields pinned; presentation notes follow the same state copy.
     (DIST / 'releases/current.json').write_bytes((ROOT / 'site/releases/current.json').read_bytes())
     substitutions = {'KIT_VERSION': lock['version'], 'RELEASE_ID': lock['release_id'], 'KIT_COMMIT': lock['commit'], 'KIT_SHA256': lock['sha256'], 'UPDATED': lock['updated']}
-    substitutions.update(copy)
+    substitutions.update(copy, MODEL_KIT_TAG=model_kit['tag'])
     def fill(value):
         for key, replacement in substitutions.items():
             value = value.replace('{{' + key + '}}', replacement)
@@ -233,6 +240,8 @@ def build():
         's1-pro runtime.enabled enables its mammoth contract on kit 0.1.9; enabled_at_launch stays false to refuse installs on older controllers. '
         'Upgrade the kit, then require a passing mammoth self-check before serving. Descriptor refresh does not alter running miners.')
     data['active_pool_overrides'] = []
+    data['links']['model_pots_kit'] = '/releases/model-pots-kit.json'
+    data['links']['model_pots_guide'] = 'https://reax.co/mining/v2/'
     write('mine.json', json.dumps(data,indent=2,ensure_ascii=False)+'\n')
     prompt_html = '<div class="prompt-card"><div class="prompt-tabs" role="tablist" aria-label="Prompt variants">'
     for ident,label in [('short','Short'),('safe','Safe by default'),('guided',"I’m not technical")]:
@@ -325,7 +334,7 @@ def build():
         for key,value in values.items(): output=output.replace('{{'+key+'}}',value)
         if re.search(r'\{\{[A-Z_]+\}\}',output+text_source): raise ValueError('Unfilled placeholders in '+rel)
         write(rel+'.html',output)
-    write('llms.txt','# Decision Models mining\n\n> Agent-first setup for REAX mining. '+copy['LLMS_NOTE']+'\n\n## Start here\n- [Agent playbook](/agent.md): Canonical instructions and pinned release.\n\n## Guides\n'+''.join('- ['+label+']('+path+'): '+note+'\n' for label,path,note in [('Linux','/os/linux.md','Native host.'),('Windows','/os/windows.md','Conditional WSL2 path.'),('macOS','/os/macos.md','Remote host controller.'),('Hardware','/hardware.md','Pools, minimum GPUs, measured speeds, verdicts.'),('Rent a GPU','/rent.md','Rental options with dated prices; EU options.'),('Wallets','/wallets.md','Talisman or local btcli; never share a seed.'),('Rewards and converting','/rewards-and-risks.md','How rewards arise; keep, stake or convert; risks.'),('EU miners','/eu.md','GDPR/AVV track for EU companies; sign at /eu/sign.'),('Troubleshooting','/troubleshooting.md','Blockers and exit codes.')])+'\n## Machine data\n- [Manifest](/mine.json): Status, steps and rules.\n- [Release](/releases/current.json): Bundled descriptor.\n- [Full guide](/llms-full.txt): Combined Markdown.\n')
+    write('llms.txt','# Decision Models mining\n\n> Agent-first setup for REAX mining. '+copy['LLMS_NOTE']+'\n\n## Start here\n- [Agent playbook](/agent.md): Canonical instructions and pinned release.\n\n## Guides\n'+''.join('- ['+label+']('+path+'): '+note+'\n' for label,path,note in [('Linux','/os/linux.md','Native host.'),('Windows','/os/windows.md','Conditional WSL2 path.'),('macOS','/os/macos.md','Remote host controller.'),('Hardware','/hardware.md','Pools, minimum GPUs, measured speeds, verdicts.'),('Rent a GPU','/rent.md','Rental options with dated prices; EU options.'),('Wallets','/wallets.md','Talisman or local btcli; never share a seed.'),('Rewards and converting','/rewards-and-risks.md','How rewards arise; keep, stake or convert; risks.'),('EU miners','/eu.md','GDPR/AVV track for EU companies; sign at /eu/sign.'),('Troubleshooting','/troubleshooting.md','Blockers and exit codes.')])+'\n## Machine data\n- [Manifest](/mine.json): Status, steps and rules.\n- [Model-pot kit](/releases/model-pots-kit.json): Pinned installer, archive and descriptor for live pots.\n- [Rehearsal release](/releases/current.json): Bundled local-rehearsal descriptor.\n- [Full guide](/llms-full.txt): Combined Markdown.\n')
     write('llms-full.txt','\n\n---\n\n'.join(sources[k] for k in ['agent','hardware','rent','os/linux','os/windows','os/macos','wallets','rewards-and-risks','eu'])+'\n')
     installer = fill((ROOT/'templates/install.sh').read_text()).replace('{{KIT_TARBALL}}',lock['tarball'])
     write('install.sh',installer)

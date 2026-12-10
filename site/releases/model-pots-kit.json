@@ -1,0 +1,13 @@
+{
+  "version": "0.2.7",
+  "release_id": "1.2.0rc11.post8.22-pot1",
+  "commit": "da969c2ee4cb4e79e8e980d900000b39b54e0ada",
+  "sha256": "3e2cf60650ae25746993884405703493a8aaed75188ba4a9ae66562d3632cc08",
+  "tarball": "reax-miner-kit-model-pots-0.2.7.tar.gz",
+  "updated": "2026-12-02",
+  "tag": "v0.2.7",
+  "cli_version": "0.2.4",
+  "descriptor": "/releases/model-pots.json",
+  "installer": "https://raw.githubusercontent.com/reaxlabs/reax-miner-kit/da969c2ee4cb4e79e8e980d900000b39b54e0ada/install.sh",
+  "archive": "/kit/reax-miner-kit-model-pots-0.2.7.tar.gz"
+}

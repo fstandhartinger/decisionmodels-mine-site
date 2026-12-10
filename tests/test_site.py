@@ -116,6 +116,16 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(self.data['integrity']['version'],kit_version)
             self.assertEqual(self.data['integrity']['tarball'],'reax-miner-kit-'+kit_version+'.tar.gz')
             self.assertEqual(self.data['integrity']['release_id'],release['release_id'])
+        model_kit_path = DIST / self.data['links']['model_pots_kit'].lstrip('/')
+        model_kit = json.loads(model_kit_path.read_bytes())
+        self.assertEqual('v' + model_kit['version'], model_kit['tag'])
+        model_archive = DIST / model_kit['archive'].lstrip('/')
+        self.assertEqual(hashlib.sha256(model_archive.read_bytes()).hexdigest(), model_kit['sha256'])
+        model_release = (DIST / model_kit['descriptor'].lstrip('/')).read_bytes()
+        with tarfile.open(model_archive) as archive:
+            self.assertEqual(archive.extractfile('releases/current.json').read(), model_release)
+            self.assertIn(f'__version__ = "{model_kit["cli_version"]}"', archive.extractfile('reaxlib/__init__.py').read().decode())
+        self.assertEqual(json.loads(model_release)['release_id'], model_kit['release_id'])
         mainnet_ready = bool(self.data['status']['live'] and release['source']['public'] and release['images']['public'])
         for step in self.data['mainnet_steps']:
             self.assertEqual(step['blocked_until_live'],not mainnet_ready and step['id'] not in ['doctor','choose-mode'])
