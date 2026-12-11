@@ -14,14 +14,13 @@ This page explains the mechanics. It is not financial or tax advice, and it make
 
 ## How miner rewards are split {#how-miner-rewards-are-split}
 
-Inference gets 30 % from the first weight set at or after Monday 2 November 2026, 14:30 UTC (40 % before then) and follows measured customer demand; REAX Engine is allocated 20 % and the generalist decision-model track 30 %. The remaining share is not allocated to a track. For the Window 3 pause, the usual 70% Generalist / 30% inference redistribution is the fallback after the priority allocations and eligible Inference Mining v2 pots under [Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6). Registration burns TAO separately. The REAX Engine track remains paused after its Friday 30 October 2026 slot. Generalist training is paused until at least calendar week 2 of 2027. The [published run-out](https://reax.co/competitions/rules/v2.21/#6-6) applies to each eligible place on the last published podium. See the [competition FAQ](https://reax.co/competitions/faq/#faq-r2-next-window) for current status.
+Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). During the Generalist pause, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6) pays the eligible podium run-out and keep-alive first. Scheduled goodwill and make-goods have priority over any transfer of Generalist surplus to eligible inference pots. Any surplus the pots cannot absorb follows the usual 70% Generalist / 30% inference redistribution. Unpaid miner emission goes to miners, apart from a tiny technical remainder. Registration burns TAO separately. Generalist training is paused until at least calendar week 2 of 2027. REAX Engine is paused. The [final Window 3 results](https://reax.co/competitions/generalist/board/) are published.
 
-- **30 %:** inference (40 % before Monday 2 November 2026, 14:30 UTC), distributed by contribution across the pinned models.
 - **20 %:** REAX Engine competition, paused after its Friday 30 October 2026 slot.
 - **30 %:** generalist decision-model track for open-weight Jev-compatible models, paused after Window 3. The official base is [REAX 1](https://huggingface.co/decisionmodels/reax-1). The opening window used 70 %, 20 % and 10 %. From Window 2, the [podium table in rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6) applies.
 
 The two use-case tracks (demand forecasting and risk assessment, 15 % each) ran from 16 October 2026, 12:00 UTC until the generalist track opened on 21 October 2026, 13:00 UTC. Their former champions keep the published bounded keep-alive as pure entrants.
-### Inference tiers and pools
+### Legacy inference tiers and pools
 
 The inference part is split by hardware tier, with the average per miner in a tier at most half of the tier above:
 
@@ -31,7 +30,7 @@ The inference part is split by hardware tier, with the average per miner in a ti
 | Small GPU | `s1-lite` (NVIDIA ≥ 8 GB, incl. Jetson Orin) | 15 % |
 | CPU | `s1-cpu` (AVX2 or ARMv8.2 CPU) | 5 % |
 
-Inside a pool, weight = score × verified capacity, capped at the pool's target. Capacity is measured by surprise load probes that hit all UIDs of a pool at once, so many hotkeys on one machine add nothing. An empty pool’s share passes pro rata to the other inference pools; it is burned only when no pool has an eligible miner. Tiers and shares change with a release. See [hardware](/hardware).
+The table above describes the legacy bridge. The five current Global pots allocate emissions by eligible verified GPU units under the [model pot rules](https://reax.co/mining/v2/#rules).
 
 Before the competitions opened on 16 October 2026 at 12:00 UTC, **100 %** of miner emissions went to inference miners. The split can change. Changes take effect when we publish them, without advance notice, unless we give a later effective time. Rewards already earned or paid under a published result are protected. No amount is promised, and rewards can be zero.
 

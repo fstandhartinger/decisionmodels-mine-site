@@ -8,7 +8,7 @@
 
 {{PROMPT_BOX}}
 
-<div class="requirements-strip"><span>NVIDIA GPU 8 GB+ or any AVX2 CPU · four pools</span><span>Linux (Windows via WSL2 is conditional)</span><span class="status-pill">{{STRIP_STATUS}}</span></div>
+<div class="requirements-strip"><span>Five Global model pots · check the GPU class</span><span>Linux (Windows via WSL2 is conditional)</span><span class="status-pill">{{STRIP_STATUS}}</span></div>
 
 <p class="compatibility">A coding agent is an AI tool that can run commands on the computer you authorize. Tested with Claude Code; other coding agents that can run commands on your computer may work, but we have not tested them. <a href="/wallets#glossary">New to coding agents? Start here.</a></p>
 
@@ -42,7 +42,7 @@ Kit 0.1.9 includes the active mammoth-1 s1-pro runtime and pinned FLA configs. U
 
 | Question | Answer |
 | --- | --- |
-| Can my computer mine? | Yes, in one of four pools. **NVIDIA 24 GB or more** (RTX 3090, 4090, 5090, A6000, L40S, H100, RTX PRO 6000 …) serves `s1-fast`; **NVIDIA GPU with 48 GB or more** can serve s1-pro; only the RTX PRO 6000 Blackwell Server Edition is measured, and other cards must pass the mammoth self-check; **any NVIDIA GPU with 8 GB or more**, including a Jetson Orin, serves `s1-lite`; **any x86-64 AVX2 or ARMv8.2 CPU** with 4 cores serves `s1-cpu`. Linux (Windows via WSL2 is conditional). Apple, AMD and Intel GPUs are not used. Each pool requires its pinned weights; other quantisations are not accepted. [Hardware details](/hardware) |
+| Can my computer mine? | Use the [current model pot guide](https://reax.co/mining/v2/) to match your GPU. The legacy bridge used four pools. **NVIDIA 24 GB or more** (RTX 3090, 4090, 5090, A6000, L40S, H100, RTX PRO 6000 …) serves `s1-fast`; **NVIDIA GPU with 48 GB or more** can serve s1-pro; only the RTX PRO 6000 Blackwell Server Edition is measured, and other cards must pass the mammoth self-check; **any NVIDIA GPU with 8 GB or more**, including a Jetson Orin, serves `s1-lite`; **any x86-64 AVX2 or ARMv8.2 CPU** with 4 cores serves `s1-cpu`. Linux (Windows via WSL2 is conditional). Apple, AMD and Intel GPUs are not used. Each pool requires its pinned weights; other quantisations are not accepted. [Hardware details](/hardware) |
 | No suitable GPU? | Rent one with Docker and a reachable port, for example a Lium RTX 3090/4090 pod (from about $0.20–0.55 per hour, payable in TAO too), Scaleway L40S in Paris (about €1.40 per hour) or a Hetzner GPU server in Germany (from €889 per month); prices checked 12 October 2026. [All options](/rent) |
 | Which wallet? | Create the coldkey yourself, never through an agent: the **Talisman** browser extension (Polkadot/Substrate account) or **btcli** on your own computer (`btcli wallet new-coldkey`). Only the public address (starts with 5) goes to your agent; the miner's hotkey is created on the mining server. [Wallets](/wallets) |
 | How are rewards paid? | Validators test each miner every round; the chain shares the subnet's emission by score and pays miners in the subnet's token (alpha), credited as stake on the miner's hotkey. Variable, can be zero, and only once emissions run. [Rewards](/rewards-and-risks) |
@@ -71,7 +71,7 @@ Kit 0.1.9 includes the active mammoth-1 s1-pro runtime and pinned FLA configs. U
 
 {{CHECKER}}
 
-There are four pools. A **24 GB NVIDIA card** such as an RTX 3090, 4090 or 5090 serves `s1-fast`; an **NVIDIA card with 48 GB or more** serves s1-pro; only the RTX PRO 6000 Blackwell Server Edition is measured, and other cards must pass the mammoth self-check; any NVIDIA GPU with **8 GB or more**, including a Jetson Orin, serves `s1-lite`; and **any AVX2 or ARMv8.2 CPU** with 4 cores serves `s1-cpu`. Bigger machines sit in higher tiers (GPU 80 %, small GPU 15 %, CPU 5 % of the inference part). Your agent checks the exact hardware, driver, container, model and network. [Pools, measured cards and speeds →](/hardware)
+The legacy bridge used four pools. A **24 GB NVIDIA card** such as an RTX 3090, 4090 or 5090 serves `s1-fast`; an **NVIDIA card with 48 GB or more** serves s1-pro; only the RTX PRO 6000 Blackwell Server Edition is measured, and other cards must pass the mammoth self-check; any NVIDIA GPU with **8 GB or more**, including a Jetson Orin, serves `s1-lite`; and **any AVX2 or ARMv8.2 CPU** with 4 cores serves `s1-cpu`. Bigger machines sit in higher tiers (GPU 80 %, small GPU 15 %, CPU 5 % of the inference part). Your agent checks the exact hardware, driver, container, model and network. [Pools, measured cards and speeds →](/hardware)
 
 | Component | Requirement |
 | --- | --- |
@@ -109,7 +109,7 @@ No suitable GPU? Rent one by the hour; your agent compares options with you. [Re
 
 Validators test every miner each round and score answers that match their reference run. The chain shares the subnet's emission by those scores; miners receive the subnet's token (alpha). Rewards vary and can be zero. Hardware, electricity, connection and a non-refundable registration burn are your costs.
 
-Inference gets 30 % from the first weight set at or after Monday 2 November 2026, 14:30 UTC (40 % before then) and follows measured customer demand; REAX Engine is allocated 20 % and the generalist track 30 %. The remaining share is not allocated to a track. For the Window 3 pause, the usual 70% Generalist / 30% inference redistribution is the fallback after the priority allocations and eligible Inference Mining v2 pots under [Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6). Registration burns TAO separately. The REAX Engine track remains paused after its Friday 30 October 2026 slot. Generalist training is paused until at least calendar week 2 of 2027. See the [competition FAQ](https://reax.co/competitions/faq/#faq-r2-next-window) for current status. The rules and run-out status are on [reax.co](https://reax.co/competitions/). The split can change. Changes take effect when we publish them, without advance notice, unless we give a later effective time. [How mining works on reax.co →](https://reax.co/mining/)
+Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). During the Generalist pause, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6) pays the eligible podium run-out and keep-alive first. Scheduled goodwill and make-goods have priority over any transfer of Generalist surplus to eligible inference pots. Any surplus the pots cannot absorb follows the usual 70% Generalist / 30% inference redistribution. Unpaid miner emission goes to miners, apart from a tiny technical remainder. Registration burns TAO separately. For referrals see the [Growth Track FAQ](https://reax.co/competitions/faq/#how-do-i-take-part-in-the-growth-track).
 
 [How rewards arise, how they are split, converting to TAO or euros, and the risks →](/rewards-and-risks)
 </section>

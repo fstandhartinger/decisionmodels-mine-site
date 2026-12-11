@@ -178,12 +178,15 @@ class SiteTests(unittest.TestCase):
 
     def test_reward_split_section(self):
         page=(DIST/'rewards-and-risks.html').read_text()
-        for needle in ('How miner rewards are split','40 %','20 %','30 %','burned','100 %','Changes take effect when we publish them, without advance notice, unless we give a later effective time.','Jev-compatible'):
+        for needle in ('How miner rewards are split','45% of miner emission','20 %','30 %','70% Generalist / 30% inference','100 %','Changes take effect when we publish them, without advance notice, unless we give a later effective time.','Jev-compatible'):
             self.assertIn(needle,page)
         self.assertIn('How miner rewards are split',(DIST/'rewards-and-risks.md').read_text())
         for name in ('index.md','agent.md'):
             text=(DIST/name).read_text()
-            self.assertIn('30 %',text); self.assertIn('14:30 UTC',text); self.assertIn('can change',text); self.assertNotIn('80/20',text); self.assertNotIn('80 % inference',text)
+            self.assertIn('45% of miner emission',text)
+            self.assertIn('70% Generalist / 30% inference',text)
+            self.assertNotIn('80/20',text)
+            self.assertNotIn('80 % inference',text)
 
     def test_wording_and_placeholders(self):
         forbidden=['earn per day','guaranteed','helsinki','finland','to the moon','passive income']
