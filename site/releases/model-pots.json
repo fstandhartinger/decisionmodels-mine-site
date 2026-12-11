@@ -8,7 +8,7 @@
     "netuid": 92,
     "network": "finney",
     "testnet_netuid": null,
-    "notes": "Inference Mining v2 (Rules 1.3.1): five Global model pots are open (d3, karpo-31b, clef, blink-v03 and torchcast-4b). Use the current model-pot kit at /releases/model-pots-kit.json and the rules at https://reax.co/mining/v2/. Additional pots open as their reference checks and miner releases clear. The published legacy bridge timing is in the Inference Mining v2 guide.",
+    "notes": "Inference Mining v2 (Rules 1.2): five model pots are live at T0 (d3, karpo-31b, clef, blink-v03, torchcast-4b); other listed models are coming. Set up a pot model with reaxctl up --model <id> (kit 0.2.1 or newer). Legacy pools are unchanged; this release is not applied automatically. Kits before 0.2.1 keep their current release: update the kit to see pot models. The local-chain practice run needs REAX_SOURCE_DIR until the pot miner source is public.",
     "chain": {
       "netuid": 92,
       "network": "finney",
