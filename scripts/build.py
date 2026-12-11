@@ -40,7 +40,7 @@ COPY = {
         'SOURCE_STATUS': 'Source and images are public.',
         'STATUS_PILL': 'Network live',
         'STATUS_TITLE': 'The network is open. Practice before registering.',
-        'STATUS_BODY': 'REAX (Bittensor subnet 92) is live on the main network since 14 October 2026 and registration is open. Release 1.2 has four pools: s1-fast (NVIDIA GPU with 24 GB or more), s1-pro (mammoth-1, NVIDIA GPU with 48 GB or more; only RTX PRO 6000 Blackwell Server Edition is measured), s1-lite (NVIDIA GPU with 8 GB or more, including Jetson Orin) and s1-cpu (x86-64 or ARMv8.2 CPU). Run the mammoth self-check on other cards and require PASS. The REAX Engine track is paused after its Friday 30 October slot. Generalist training is paused until at least calendar week 2 of 2027. No next cutoff is scheduled. There is no public REAX testnet: practise for free on a local chain with test TAO before real registration. A human approves every payment.',
+        'STATUS_BODY': 'REAX (Bittensor subnet 92) is live on the main network since 14 October 2026 and registration is open. Five Global model pots are open: d3, Blink v0.3, Torchcast Decision 4B, Clef and Karpo Decision 31B. The model-pot kit pins the exact model and runtime. The four-pool settings in the older kit describe the legacy bridge. The REAX Engine track is paused after its Friday 30 October slot. Generalist training is paused until at least calendar week 2 of 2027. No next cutoff is scheduled. There is no public REAX testnet: practise for free on a local chain with test TAO before real registration. A human approves every payment.',
         'HERO_NOTE': 'Give your coding agent one link. It checks your machine, starts with a free local-chain practice run using test TAO, then prepares real registration. You keep your keys and approve every payment.',
         'HUMAN_NOTE': 'Start with a free practice run using test TAO (the network’s currency) before real registration.',
         'STRIP_STATUS': 'Network live',
@@ -219,10 +219,10 @@ def build():
             {'id':'s1-pro','model':'mammoth-1 (about 54.7 GB, MIT)','weights_repo':'baselabs/mammoth-1','weights_revision':'61cec44c281c693992e3d6ebeb44dd3402dfa186','enabled':True,'min_vram_gb':48,'deterministic_runtime_required':True,'manifest_id':'3f3558e583b0a1d6','measured':['RTX PRO 6000 Blackwell Server Edition'],'unmeasured_note':'Other NVIDIA cards must pass reax-selfcheck before committing.'},
             {'id':'s1-lite','model':'Plumb-4B v5 GGUF Q8_0 (4.48 GB)','enabled':True,'min_vram_gb':8,'accelerator':'nvidia','jetson':True,'note':'Not yet calibrated on real hardware.'},
             {'id':'s1-cpu','model':'Gutsy 0.8B v0.4 GGUF Q8_0 (0.81 GB)','enabled':True,'min_vram_gb':0,'accelerator':'none','cpu':'x86-64 AVX2 or ARMv8.2, 4+ cores, 4 GB RAM'}],
-            'tiers':{'inference_part_share':{'gpu':0.80,'small_gpu':0.15,'cpu':0.05},'inside_gpu_tier':{'s1-fast':0.35,'s1-pro':0.65},'rule':'Average per miner in a tier is at most half of the tier above; an empty pool passes its share pro rata to the other pools; burned only when no pool has an eligible miner.'},
+            'tiers':{'inference_part_share':{'gpu':0.80,'small_gpu':0.15,'cpu':0.05},'inside_gpu_tier':{'s1-fast':0.35,'s1-pro':0.65},'rule':'Legacy bridge tiers. Active model pots use the Inference Mining v2 rules.'},
             'quantization':'Each pool requires its exact pinned weights (bf16 for s1-fast and s1-pro, the pinned Q8_0 GGUF for s1-lite and s1-cpu); any other quantisation is scored badly or struck.',
             'scaling':'Each model serves one pool; since block 9331987 (about 13:00 UTC on 21 October 2026) one hotkey can carry several models plus one competition entry: see /hardware. Inside a pool weight = score x verified capacity, capped at the pool target; capacity is measured by surprise load probes on all UIDs of the pool at once, so many hotkeys on one machine add nothing.',
-            'not_mining_pools':'Decision Models API models such as Blink 26B-A4B and d3 are not mining pools today.'},
+            'not_mining_pools':'This legacy pool list belongs to the bundled practice kit. For d3, Blink v0.3, Torchcast Decision 4B, Clef and Karpo Decision 31B use the model-pot kit descriptor.'},
         'rentals': {'page':'/rent.md','rule':'Suggest options with dated indicative prices; the person rents. Prefer VM/bare metal with Docker and a public port.'},
         'wallet': {'page':'/wallets.md','paths':[
             {'id':'talisman','summary':'Talisman browser extension: Polkadot/Substrate account, Bittensor enabled; person copies the public 5... address.'},
@@ -236,10 +236,11 @@ def build():
     data = dict(guide=guide, state=STATE, copy=copy, source=release['source'], schema='decisionmodels-mine/1', status=release['status'], updated=lock['updated'], prompts=prompts,
                 agent_tiers=[dict(id='A', title='Local execution',capability='Shell/file operations on the selected target host, subject to permissions.', examples=['Claude Code local','Codex CLI local','Cursor local','Gemini CLI local']),dict(id='B',title='Hosted or browser execution',capability='Read guides and prepare a reviewed script; no default target-host shell.',examples=['Cloud coding sessions','Browser agents']),dict(id='C',title='Chat only',capability='Explain and prepare steps; no execution tool.',examples=['Chat without tools'])],rules=rules,steps=steps,mainnet_steps=mainnet,os_support=os_support,requirements=release['requirements'],pools=release['pools'],links=dict(agent='/agent.md',hardware='/hardware',rent='/rent',eu='/eu',eu_sign='/eu/sign',linux='/os/linux',windows='/os/windows',macos='/os/macos',wallets='/wallets',risks='/rewards-and-risks',release='/releases/current.json',kit='https://github.com/reaxlabs/reax-miner-kit',protocol='https://reax.dev/mine/',faq='https://reax.dev/miner-faq/',register='https://reax.dev/register/'),integrity={k:lock[k] for k in ('version','release_id','commit','sha256','tarball')})
     data['pools_scope'] = 'bundled_kit_descriptor'
-    data['pools_note'] = ('pools and requirements describe the active validator models and the bundled kit 0.1.9. '
+    data['pools_note'] = ('pools and requirements describe the legacy practice route and the bundled kit 0.1.9. '
         's1-pro runtime.enabled enables its mammoth contract on kit 0.1.9; enabled_at_launch stays false to refuse installs on older controllers. '
         'Upgrade the kit, then require a passing mammoth self-check before serving. Descriptor refresh does not alter running miners.')
     data['active_pool_overrides'] = []
+    data['links']['model_pots_release'] = '/releases/model-pots.json'
     data['links']['model_pots_kit'] = '/releases/model-pots-kit.json'
     data['links']['model_pots_guide'] = 'https://reax.co/mining/v2/'
     write('mine.json', json.dumps(data,indent=2,ensure_ascii=False)+'\n')

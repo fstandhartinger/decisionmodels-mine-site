@@ -9,9 +9,9 @@ Kit 0.1.9 includes the active mammoth-1 s1-pro runtime and pinned FLA configs. U
 [Mammoth runtime and self-check guide](https://github.com/reaxlabs/reax-subnet/blob/v1.2.0-rc11.post8.1-kit1/docs/MINER.md#s1-pro-switches-from-rune-to-mammoth-1-on-fri-30-oct-2026-0900-utc-release-120rc11post81)
 
 
-A REAX miner serves one pinned model exactly as the validators run it. Validators compare answers with their own reference run, so the machine has to run the **exact pinned weights in the pinned runtime image**. The current validator pool rules have four pools, from a 48 GB datacenter GPU down to a plain CPU. The table below shows those active rules; its s1-pro row uses mammoth-1 (manifest 3f3558e583b0a1d6), effective since 30 October 2026 at 09:00 UTC. Each model serves one pool, and a single-model hotkey commits to it as `reax-s1/1:<pool>:<manifest_id>`; the miner CLI does this for you. Since block 9331987 (about 13:00 UTC on 21 October 2026) one hotkey can carry several models plus one competition entry, see [below](#several-models-and-a-competition-entry-on-one-hotkey-from-block-9331987).
+A REAX miner serves one pinned model exactly as the validators run it. Validators compare answers with their own reference run, so the machine has to run the **exact pinned weights in the pinned runtime image**. The legacy bridge used four pools, from a 48 GB datacenter GPU down to a plain CPU. The table below shows those legacy requirements; its s1-pro row uses mammoth-1 (manifest 3f3558e583b0a1d6), effective since 30 October 2026 at 09:00 UTC. Each model serves one pool, and a single-model hotkey commits to it as `reax-s1/1:<pool>:<manifest_id>`; the miner CLI does this for you. Since block 9331987 (about 13:00 UTC on 21 October 2026) one hotkey can carry several models plus one competition entry, see [below](#several-models-and-a-competition-entry-on-one-hotkey-from-block-9331987).
 
-## Current validator pool rules
+## Legacy bridge hardware
 
 | Pool | Model | Hardware | Share of the inference part |
 |---|---|---|---|
@@ -20,10 +20,10 @@ A REAX miner serves one pinned model exactly as the validators run it. Validator
 | `s1-lite` | Plumb-4B, 8-bit GGUF (4.48 GB), llama.cpp | NVIDIA GPU with **≥ 8 GB**, including Jetson Orin (8 GB or more) | small-GPU tier 15 % |
 | `s1-cpu` | Gutsy 0.8B, 8-bit GGUF (0.81 GB), llama.cpp | any x86-64 CPU with AVX2 or an ARMv8.2 CPU, 4+ cores, 4 GB RAM | CPU tier 5 % |
 
-Shares apply to the inference part of miner emissions (30 % from Monday 2 November 2026, 14:30 UTC, 40 % before then, and follows measured customer demand; see [rewards](/rewards-and-risks#how-miner-rewards-are-split)). Two rules shape them:
+The table lists the legacy tier shares. For active pots see the [Inference Mining v2 rules](https://reax.co/mining/v2/#rules).
 
 - **Tier order:** the average per miner in a tier is at most half of the tier above.
-- **Empty pools:** a pool without an eligible miner passes its share pro rata to the other inference pools. Only when no pool has an eligible miner does the inference part go to the subnet owner's UID (burned). Unpaid competition parts go to miners instead: 70 % to the generalist track and 30 % to inference, pro rata to existing earnings in the same weight set. A tiny technical remainder can still be burned (see [rewards](/rewards-and-risks)).
+- **Legacy empty pools:** early releases redistributed empty pool shares inside legacy inference. Current allocation follows the [Inference Mining v2 rules](https://reax.co/mining/v2/#rules) and [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6).
 
 Tiers, shares and targets change with a release. Changes take effect when we publish them, without advance notice, unless we give a later effective time. See the [emission rules](https://reax.co/competitions/faq/#faq-inference-add-model).
 
