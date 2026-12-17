@@ -10,6 +10,8 @@ Pages you may need (each also exists as Markdown): [hardware](/hardware.md) · [
 
 ## 1. Tell the person the current status first
 
+**Global mining pause:** the five Global model pots pause from Friday, 18 December 2026 at 00:00 UTC. There is no reopening date. Wait for the reopening announcement before renting or buying GPUs for Global mining. See the [Inference Mining v2 page](https://reax.co/mining/v2/). Tell the person this before you suggest hardware, a rental or a registration.
+
 For the live model pots, use **Miner Kit {{MODEL_KIT_TAG}}** and the [Inference Mining v2 guide](https://reax.co/mining/v2/). The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
 
 Kit 0.1.9 is the bundled legacy practice kit (it includes the legacy mammoth-1 s1-pro runtime and pinned FLA configs; the four legacy pools ended on 11 December 2026 at 14:00 UTC). Upgrade older legacy kits before running local s1-pro rehearsal; run the mammoth self-check and require PASS.
@@ -19,7 +21,7 @@ Kit 0.1.9 is the bundled legacy practice kit (it includes the legacy mammoth-1 s
 
 - {{PRACTICE_NOTE}}
 - Check the live state yourself: `GET https://mine.decisionmodels.io/releases/current.json` and read `status.live`, `status.launch_status`, `status.netuid`, `source.public` and `images.public`. {{STATUS_BRIEF}} {{SOURCE_STATUS}}
-- In one sentence: **REAX is live, registration is open and the miner software is public, so a person with suitable hardware can set up a miner today; rewards are variable and can be zero.** Registering a hotkey only makes sense once its miner can run (self-check passing). If `status.live` is true and `source.public` and `images.public` are true, full setup is open. A live chain alone does not satisfy the source gate: with private source or images, stop after doctor and plan.
+- In one sentence: **REAX is live, registration is open and the miner software is public, so a person with suitable hardware can practise and prepare; the Global model pots pause from 18 December 2026, 00:00 UTC, and rewards are variable and can be zero.** Registering a hotkey only makes sense once its miner can run (self-check passing). If `status.live` is true and `source.public` and `images.public` are true, full setup is open. A live chain alone does not satisfy the source gate: with private source or images, stop after doctor and plan.
 - There is no public REAX testnet. To practise first, use a local chain (`./reaxctl plan --mode localnet --json`).
 
 ## 2. Rules (non-negotiable)
@@ -66,7 +68,7 @@ Also check: public reachability. A home connection needs a port forward for TCP 
 
 ## 5. If the machine is not enough: suggest rented hardware
 
-Show the person 3–4 options from [/rent.md](/rent.md) that fit their situation (cheapest card for the person's pool with Docker and a public port; an EU-hosted option if they care about EU hosting; whether they can pay with TAO, as on Lium). Give the indicative price with its date and say prices change; let them choose and rent it themselves. Then ask for SSH access to that server (host, user, their key) and continue with section 6 there. Never create accounts, enter payment data or rent on their behalf.
+Do not suggest a rental for Global mining while the Global pots are paused (section 1). Otherwise, show the person 3–4 options from [/rent.md](/rent.md) that fit their situation (cheapest card for the person's pool with Docker and a public port; an EU-hosted option if they care about EU hosting; whether they can pay with TAO, as on Lium). Give the indicative price with its date and say prices change; let them choose and rent it themselves. Then ask for SSH access to that server (host, user, their key) and continue with section 6 there. Never create accounts, enter payment data or rent on their behalf.
 
 ## 6. Set up the miner, end to end
 
@@ -133,7 +135,7 @@ Before step 4 is open, or for a dry run: `./reaxctl plan --mode localnet --json`
 
 - Validators send each miner fresh decision questions every round (about every 2 minutes) and compare the answers with their own reference run of the same pinned model. Matching answers score; speed adds up to 20 % of a round's score (separate from the competition share below). Wrong models, quantised builds or downtime score zero.
 - From the validators' scores the chain computes each miner's share of the subnet's emission. Miner rewards are paid in the **subnet's own token ("alpha", for netuid 92)** and accrue as alpha stake on the miner's hotkey, owned by the person's coldkey.
-- Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). During the Generalist pause, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.21/#6-6) pays the eligible podium run-out and keep-alive first. Scheduled goodwill and make-goods have priority over any transfer of Generalist surplus to eligible inference pots. Any surplus the pots cannot absorb follows the usual 70% Generalist / 30% inference redistribution. Unpaid miner emission goes to miners, apart from a tiny technical remainder. Registration burns TAO separately.
+- Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). The Global pots pause from Friday, 18 December 2026 at 00:00 UTC. From then on, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.22/#6-6) first covers eligible EU-tier payments, podium and keep-alive payments, published goodwill and make-goods, and Global pot rewards earned before the pause. The remaining miner emission is burned. Registration burns TAO separately.
 - Rewards depend on how many miners compete, on uptime and on chain parameters, and **can be zero**. Do not estimate amounts.
 - Costs are the person's: hardware or rent, electricity, connection, the registration burn, transaction fees.
 
