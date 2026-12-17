@@ -1,5 +1,7 @@
 # Rent a GPU for mining
 
+**Global mining pause:** the five Global model pots pause from Friday, 18 December 2026 at 00:00 UTC. There is no reopening date. Wait for the reopening announcement before renting or buying GPUs for Global mining. See the [Inference Mining v2 page](https://reax.co/mining/v2/).
+
 {{HUMAN_NOTE}}
 
 No suitable NVIDIA card at home? You can rent one by the hour or month. Your agent compares the options with you; **you** create the account, pay and start the server, then give the agent SSH access to it.
