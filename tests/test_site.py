@@ -184,7 +184,7 @@ class SiteTests(unittest.TestCase):
         for name in ('index.md','agent.md'):
             text=(DIST/name).read_text()
             self.assertIn('45% of miner emission',text)
-            self.assertIn('pause from Friday, 18 December 2026 at 00:00 UTC',text)
+            self.assertIn('have been paused since Friday, 18 December 2026 at 00:00 UTC',text)
             self.assertIn('The remaining miner emission is burned.',text)
             self.assertNotIn('rules/v2.21/',text)
             self.assertNotIn('80/20',text)

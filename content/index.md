@@ -8,7 +8,7 @@
 
 {{PROMPT_BOX}}
 
-<div class="requirements-strip"><span>Global model pots pause from 18 Dec 2026, 00:00 UTC</span><span>Linux (Windows via WSL2 is conditional)</span><span class="status-pill">{{STRIP_STATUS}}</span></div>
+<div class="requirements-strip"><span>Global model pots paused since 18 Dec 2026, 00:00 UTC</span><span>Linux (Windows via WSL2 is conditional)</span><span class="status-pill">{{STRIP_STATUS}}</span></div>
 
 <p class="compatibility">A coding agent is an AI tool that can run commands on the computer you authorize. Tested with Claude Code; other coding agents that can run commands on your computer may work, but we have not tested them. <a href="/wallets#glossary">New to coding agents? Start here.</a></p>
 
@@ -109,7 +109,7 @@ No suitable GPU? Rent one by the hour; your agent compares options with you. [Re
 
 Validators test every miner each round and score answers that match their reference run. The chain shares the subnet's emission by those scores; miners receive the subnet's token (alpha). Rewards vary and can be zero. Hardware, electricity, connection and a non-refundable registration burn are your costs.
 
-Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). The Global pots pause from Friday, 18 December 2026 at 00:00 UTC. From then on, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.22/#6-6) first covers eligible EU-tier payments, podium and keep-alive payments, published goodwill and make-goods, and Global pot rewards earned before the pause. The remaining miner emission is burned. Registration burns TAO separately. For referrals see the [Growth Track FAQ](https://reax.co/competitions/faq/#how-do-i-take-part-in-the-growth-track).
+Inference Mining v2 budgets **45% of miner emission** for model pots under [Rule 1](https://reax.co/mining/v2/#rules). The Global pots have been paused since Friday, 18 December 2026 at 00:00 UTC. Since then, [Round 2 Rule 6.6](https://reax.co/competitions/rules/v2.22/#6-6) first covers eligible EU-tier payments, podium and keep-alive payments, published goodwill and make-goods, and Global pot rewards earned before the pause. The remaining miner emission is burned. Registration burns TAO separately. For referrals see the [Growth Track FAQ](https://reax.co/competitions/faq/#how-do-i-take-part-in-the-growth-track).
 
 [How rewards arise, how they are split, converting to TAO or euros, and the risks →](/rewards-and-risks)
 </section>

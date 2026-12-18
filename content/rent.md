@@ -1,6 +1,6 @@
 # Rent a GPU for mining
 
-**Global mining pause:** the five Global model pots pause from Friday, 18 December 2026 at 00:00 UTC. There is no reopening date. Wait for the reopening announcement before renting or buying GPUs for Global mining. See the [Inference Mining v2 page](https://reax.co/mining/v2/).
+**Global mining pause:** the five Global model pots have been paused since Friday, 18 December 2026 at 00:00 UTC. There is no reopening date. Wait for the reopening announcement before renting or buying GPUs for Global mining. See the [Inference Mining v2 page](https://reax.co/mining/v2/).
 
 {{HUMAN_NOTE}}
 
