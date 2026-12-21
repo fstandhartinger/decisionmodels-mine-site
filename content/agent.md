@@ -12,7 +12,7 @@ Pages you may need (each also exists as Markdown): [hardware](/hardware.md) · [
 
 **Global mining pause:** the five Global model pots have been paused since Friday, 18 December 2026 at 00:00 UTC. There is no reopening date. Wait for the reopening announcement before renting or buying GPUs for Global mining. See the [Inference Mining v2 page](https://reax.co/mining/v2/). Tell the person this before you suggest hardware, a rental or a registration.
 
-For the live model pots, use **Miner Kit {{MODEL_KIT_TAG}}** and the [Inference Mining v2 guide](https://reax.co/mining/v2/). The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
+Global model pots are paused with no reopening date. **Miner Kit {{MODEL_KIT_TAG}}** remains available for local preparation. Check the [Inference Mining v2 status](https://reax.co/mining/v2/#paid-start) before renting or buying GPUs. The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
 
 Kit 0.1.9 is the bundled legacy practice kit (it includes the legacy mammoth-1 s1-pro runtime and pinned FLA configs; the four legacy pools ended on 11 December 2026 at 14:00 UTC). Upgrade older legacy kits before running local s1-pro rehearsal; run the mammoth self-check and require PASS.
 
@@ -154,10 +154,9 @@ Do not tell the person when or whether to sell, and do not describe the token as
 Recognise a likely EU miner: a company (GmbH, AG, SAS, BV …) with an EU/EEA seat, GPUs in a data centre in an EU member state, and existing data-protection practice (DPAs/AVVs, a privacy contact, ISO 27001 or similar). If you see these signs, or the person asks to become "an EU miner on Decision Models", tell them about the EU miner track and guide them through [/eu.md](/eu.md):
 
 1. Check the requirements with them (EU/EEA entity, data centre in an EU member state, no transfer outside the EU including remote admin and backups, no prompt/response logging, incident notice, own sub-processors disclosed).
-2. Prepare the data for the agreement: legal name and form, address, register number, VAT ID, signatory and role, privacy contact, data-centre provider and city, planned hotkeys and endpoints, their own sub-processors, a short description of their security measures.
-3. Open https://mine.decisionmodels.io/eu/sign with them. **You may fill in fields, but an authorised signatory reviews the full agreement and clicks Accept themselves.** They receive the agreement as PDF.
-4. Set up the miners as in section 6. Decision Models then verifies the company and location. EU routing is switched off until the first verified EU miner, the 30-day customer notice and the operator's decision; routing and any traffic volume are not promised. When on, EU-tier requests go only to verified EU miners or Decision Models' own EU GPUs.
-5. Companies interested in the contracted EU tier: use the contact form on [/eu](/eu#contact).
+2. Prepare a non-sensitive inquiry on the [operator inquiry page](https://reax.co/apply/). Share any later verification documents through the agreed secure channel.
+3. Decision Models confirms the operator agreement, sub-processing agreement and per-model qualification procedure. An authorised person reviews and signs the agreements.
+4. Proceed with the agreed setup and checks. EU routing is scoped to the approved operator and model after verification and any applicable customer notice or authorisation.
 
 ## 10. Report back in this shape
 

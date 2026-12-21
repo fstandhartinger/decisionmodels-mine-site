@@ -27,7 +27,7 @@
 
 {{STATUS_BODY}}
 
-For the live model pots, use **Miner Kit {{MODEL_KIT_TAG}}** and the [Inference Mining v2 guide](https://reax.co/mining/v2/). The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
+Global model pots are paused with no reopening date. **Miner Kit {{MODEL_KIT_TAG}}** remains available for local preparation. Check the [Inference Mining v2 status](https://reax.co/mining/v2/#paid-start) before renting or buying GPUs. The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
 
 Kit 0.1.9 is the bundled legacy practice kit (it includes the legacy mammoth-1 s1-pro runtime and pinned FLA configs; the four legacy pools ended on 11 December 2026 at 14:00 UTC). Upgrade older legacy kits before running local s1-pro rehearsal; run the mammoth self-check and require PASS.
 
