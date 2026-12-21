@@ -1,6 +1,6 @@
 # EU miners: mining under a GDPR sub-processing agreement
 
-Decision Models serves inference in the EU under a data-processing agreement (DPA / AVV), with zero payload retention. Individually approved EU operators can serve as contracted sub-processors on verified EU hardware. We assign eligible traffic by operator and model. Traffic volume is not guaranteed.
+Decision Models serves inference in the EU under a data-processing agreement (DPA / AVV), with zero payload retention. Individually approved EU operators can serve as contracted sub-processors on verified EU hardware. We assign eligible traffic by operator and model. Traffic volume depends on eligible customer demand and routing.
 
 {{HUMAN_NOTE}}
 
