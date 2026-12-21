@@ -1,6 +1,6 @@
 # EU miners: mining under a GDPR sub-processing agreement
 
-Decision Models sells an **EU tier**: API requests that must stay in the EU, under a data processing agreement (DPA / AVV) with zero payload retention. Today those requests run only on GPUs we rent in the EU. The EU miner track lets **EU companies with GPUs in EU data centres** take part as contracted sub-processors: they mine on the REAX subnet like everyone else, and in addition they may be able to serve EU-tier traffic once they are verified and EU routing is switched on; no volume is promised.
+Decision Models serves inference in the EU under a data-processing agreement (DPA / AVV), with zero payload retention. Individually approved EU operators can serve as contracted sub-processors on verified EU hardware. We assign eligible traffic by operator and model. Traffic volume depends on eligible customer demand and routing.
 
 {{HUMAN_NOTE}}
 
@@ -15,17 +15,16 @@ Decision Models sells an **EU tier**: API requests that must stay in the EU, und
 | No content logging | Requests and responses are processed in memory only; no logging, storage, training or other use of content. |
 | Incident notice | You tell us about any personal data breach without undue delay and at the latest within 24 hours. |
 | Your own sub-processors disclosed | For example your colocation or cloud provider, listed in the agreement; changes announced in advance. |
-| Standard miner setup | The same hardware and software as every miner: see [hardware](/hardware). |
+| Qualified setup | The approved model revision and runtime, verified capacity, and TEE attestation unless an individual exception has been approved under [Rule 8](https://reax.co/mining/v2/#rules). |
 
 ## How it works
 
-1. **Sign the agreement online.** At [/eu/sign](/eu/sign) you enter your company data, data-centre locations, planned miner hotkeys and your sub-processors. You get the full agreement text (English or German), an authorised signatory accepts it electronically, and you receive it as a PDF. Our side is a standing offer, so the agreement is concluded when you accept. Acceptance is recorded with time, IP address, version and a SHA-256 hash of the exact text.
-2. **Set up your miners** with the [agent playbook](/agent.md): register the hotkeys you named, start and verify.
-3. **Verification by us.** We check the company register entry, that your miners' public IPs belong to the named EU data centres (IP and network owner), and your statement. Where possible we add a technical attestation of the serving host.
-4. **Customer notice.** Our customer DPA requires us to announce a new sub-processor to EU-tier customers 30 days in advance. We send that notice after verification.
-5. **EU routing.** After the notice period, EU-tier requests can be routed to verified EU miners only. Every answer is still checked against our reference GPU, and our own EU GPUs answer if a miner is slow or unavailable. EU routing is currently **switched off** until the first verified EU miner, the 30-day customer notice and our own decision. We do not promise that any EU-tier traffic is routed to a given miner, or how much.
+1. **Send an operator inquiry.** Share a business contact, the EU site and a brief, non-sensitive hardware summary.
+2. **Agree the scope.** We confirm the operator agreement, sub-processing agreement, approved model revisions and qualification procedure with your company. An authorised person signs the agreements.
+3. **Qualify the setup.** We verify the operator and EU site, bind its serving key, and check attestation, answer quality and capacity for the agreed configuration.
+4. **Admit eligible traffic.** Routing to an approved operator and model can begin once the applicable customer notice or authorisation and routing checks are complete.
 
-Mining rewards work exactly as for every miner (see [rewards](/rewards-and-risks)). The agreement is about data protection; it creates no payment obligation in either direction. Any additional commercial arrangement for serving EU traffic is agreed individually.
+Under [Rule 8](https://reax.co/mining/v2/#rules), the EU TEE base rate is 1.75 α per verified, attested GPU-hour, adjusted by the measured quality factor and subject to the shared EU inference cap. The operator agreement sets the applicable terms and start.
 
 ## EU AI Act: what it means for an EU miner
 
@@ -41,12 +40,11 @@ Factual notes, not legal advice (Regulation (EU) 2024/1689):
 If the person represents a company with EU hosting and data-protection practice, or asks to become "an EU miner on Decision Models":
 
 1. Walk through the requirements table above and ask about each point; stop and say so if one cannot be met (for example GPUs outside the EU).
-2. Collect the agreement data: legal name and form, address, register court and number, VAT ID, signatory name and role, signatory e-mail, privacy contact, data-centre provider and city per site, planned hotkeys (public SS58 addresses) and endpoints, their own sub-processors, a short TOM description.
-3. Open [/eu/sign](/eu/sign) with them. You may fill in the form or prepare the JSON for its API, but **an authorised signatory must read the agreement and click Accept**. Never accept on their behalf.
-4. Continue with the normal miner setup in the [agent playbook](/agent.md). Point out that EU routing starts only after our verification and the customer notice period.
+2. Prepare a non-sensitive inquiry using the [operator inquiry page](https://reax.co/apply/). Share any later verification documents through the agreed secure channel.
+3. Help the operator prepare for the agreed qualification procedure. An authorised person reviews and signs the agreements.
 
 ## Contact {#contact}
 
-Not ready to sign yet, or have questions? Use the inquiry form on [/eu/sign](/eu/sign#eu-contact-title) or write to info@productivity-boost.com (subject "EU miner"). Inquiries are read by a person.
+Use the [operator inquiry page](https://reax.co/apply/) or write to info@productivity-boost.com with the subject “EU miner”.
 
 [Agent playbook](/agent.md) · [Hardware](/hardware) · [Customer DPA](https://decisionmodels.io/legal/dpa) · [Sub-processors](https://decisionmodels.io/legal/subprocessors)

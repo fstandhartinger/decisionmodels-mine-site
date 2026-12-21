@@ -1,6 +1,6 @@
 # Hardware: which machines can mine
 
-For the live model pots, use **Miner Kit {{MODEL_KIT_TAG}}** and the [Inference Mining v2 guide](https://reax.co/mining/v2/). The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
+Global model pots are paused with no reopening date. **Miner Kit {{MODEL_KIT_TAG}}** remains available for local preparation. Check the [Inference Mining v2 status](https://reax.co/mining/v2/#paid-start) before renting or buying GPUs. The [model-pot kit manifest](/releases/model-pots-kit.json) has the pinned installer, archive checksum and exact release descriptor. The bundled local rehearsal below uses the legacy pool kit.
 
 {{HUMAN_NOTE}}
 
