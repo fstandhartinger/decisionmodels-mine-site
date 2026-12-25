@@ -71,6 +71,16 @@ class SiteTests(unittest.TestCase):
         self.assertIsNotNone(existing, f'{source}: {ref}')
         if parts.fragment and existing.suffix=='.html': self.assertIn(parts.fragment,Page(existing.read_text()).ids,f'{source}: {ref}')
 
+    @staticmethod
+    def without_notes(raw):
+        release = json.loads(raw)
+        release.pop('updated', None)
+        release['status'].pop('notes', None)
+        release['images'].pop('note', None)
+        for model in release['models']:
+            model.pop('notes', None)
+        return release
+
     def test_links_and_twins(self):
         for source in DIST.rglob('*.html'):
             page=Page(source.read_text())
@@ -123,9 +133,12 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(model_archive.read_bytes()).hexdigest(), model_kit['sha256'])
         model_release = (DIST / model_kit['descriptor'].lstrip('/')).read_bytes()
         with tarfile.open(model_archive) as archive:
-            self.assertEqual(archive.extractfile('releases/current.json').read(), model_release)
+            # Status texts may be newer than the archive (e.g. a pot pause); every pin and setting must match it.
+            self.assertEqual(self.without_notes(archive.extractfile('releases/current.json').read()), self.without_notes(model_release))
             self.assertIn(f'__version__ = "{model_kit["cli_version"]}"', archive.extractfile('reaxlib/__init__.py').read().decode())
         self.assertEqual(json.loads(model_release)['release_id'], model_kit['release_id'])
+        self.assertNotIn(b'pots are live', model_release)
+        self.assertIn('paused since 18 December 2026', json.loads(model_release)['status']['notes'])
         mainnet_ready = bool(self.data['status']['live'] and release['source']['public'] and release['images']['public'])
         for step in self.data['mainnet_steps']:
             self.assertEqual(step['blocked_until_live'],not mainnet_ready and step['id'] not in ['doctor','choose-mode'])
