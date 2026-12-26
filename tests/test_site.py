@@ -138,12 +138,54 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'__version__ = "{model_kit["cli_version"]}"', archive.extractfile('reaxlib/__init__.py').read().decode())
         self.assertEqual(json.loads(model_release)['release_id'], model_kit['release_id'])
         self.assertNotIn(b'pots are live', model_release)
-        self.assertIn('paused since 18 December 2026', json.loads(model_release)['status']['notes'])
         mainnet_ready = bool(self.data['status']['live'] and release['source']['public'] and release['images']['public'])
         for step in self.data['mainnet_steps']:
             self.assertEqual(step['blocked_until_live'],not mainnet_ready and step['id'] not in ['doctor','choose-mode'])
             if step['cost']['kind']=='tao': self.assertEqual(step['who'],'human')
         self.assertIs(type(self.data['status']['live']), bool)
+
+    def test_pages_and_model_pot_file_agree_on_paused_pots(self):
+        import runpy
+        import shutil
+        check = runpy.run_path(str(ROOT/'scripts/build.py'))['check_pot_status']
+        check(DIST)
+        file = 'releases/model-pots.json'
+        note = 'Global pot paused since 18 December 2026, no reopening date.'
+        def edit(name, change):
+            return lambda root: (root/name).write_text(change((root/name).read_text()))
+        def models(change):
+            def apply(raw):
+                data = json.loads(raw); change(data); return json.dumps(data)
+            return edit(file, apply)
+        def reopen(*ids):
+            def change(data):
+                for model in data['models']:
+                    if model['id'] in ids: model['notes'] = model['notes'].replace(note, '').strip()
+            return models(change)
+        cases = {
+            'one pot reopened in the file only': (reopen('clef'), 'says paused'),
+            'all pots reopened in the file only': (reopen('d3','karpo-31b','clef','blink-v03','torchcast-4b'), 'says paused: none'),
+            'file status text drops the pause': (models(lambda d: d['status'].update(notes='The five Global model pots are live.')), 'does not say'),
+            'file date moved': (edit(file, lambda t: t.replace('Global pot paused since 18 December', 'Global pot paused since 19 December')), 'dates the pause'),
+            'note reworded': (edit(file, lambda t: t.replace('Global pot paused since', 'Currently paused since')), 'must start with'),
+            'page drops the pause': (edit('rent.md', lambda t: t.replace('have been paused', 'were paused')), 'rent.md does not say'),
+            'page calls the pots open': (edit('hardware.html', lambda t: t+'<p>The Global model pots are <b>live</b>.</p>'), 'hardware.html calls'),
+            'page lists one pot too few': (edit('index.html', lambda t: t.replace('Torchcast Decision 4B, Clef and', 'Torchcast Decision 4B and')), 'index.html says paused'),
+            'page counts wrong': (edit('llms.txt', lambda t: t.replace('The five Global', 'The four Global')), 'llms.txt counts four'),
+        }
+        for label, (change, message) in cases.items():
+            with self.subTest(label), tempfile.TemporaryDirectory(prefix='dm-pot-status-') as scratch:
+                root = Path(scratch)/'dist'
+                shutil.copytree(DIST, root, ignore=shutil.ignore_patterns('kit', 'assets'))
+                change(root)
+                with self.assertRaisesRegex(ValueError, message): check(root)
+        # A reopening made in both places passes, so the check does not have to be edited for it.
+        with tempfile.TemporaryDirectory(prefix='dm-pot-status-') as scratch:
+            root = Path(scratch)/'dist'
+            shutil.copytree(DIST, root, ignore=shutil.ignore_patterns('kit', 'assets'))
+            for path in [p for p in root.rglob('*') if p.is_file() and p.suffix in {'.html','.md','.txt','.json'}]:
+                path.write_text(re.sub(r'pots( \([^)]*\))?((?:</?\w+>)*) (?:have been |are )?paused', r'pots\1\2 were paused', path.read_text()).replace(note, ''))
+            check(root)
 
     def test_release_packaging_refuses_missing_or_invalid_semver(self):
         before=(ROOT/'kit.lock.json').read_bytes()
