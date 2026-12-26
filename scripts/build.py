@@ -345,4 +345,55 @@ def build():
     write('nginx.conf',config)
     print('Built '+str(len(sources))+' HTML/Markdown pairs; kit '+lock['version']+' '+lock['sha256'])
 
-if __name__ == '__main__': build()
+DATE = r'(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, )?(\d{1,2} [A-Z][a-z]{2})[a-z]* (\d{4})'
+POT_PAUSE = re.compile(r'(?:\b(\w+) )?Global (?:model )?pots(?: \(([^)]*)\))?(?: have been| are| remain)? paused(?: since '+DATE+')?')
+POT_OPEN = re.compile(r'Global (?:model )?pots(?: \([^)]*\))? (?:are|have been) (?:now )?(?:live|open|reopened)\b')
+POT_PAGES = ['index.html','index.md','agent.html','agent.md','hardware.html','hardware.md','rent.html','rent.md','rewards-and-risks.html','rewards-and-risks.md','llms.txt','mine.json']
+COUNTS = dict(zip('one two three four five six seven eight nine ten'.split(), range(1,11)))
+
+def check_pot_status(dist):
+    """Refuse a site whose pages and releases/model-pots.json disagree on which Global pots are paused.
+
+    In the file a paused pot keeps status "live" (the kit can install it) and its notes start with
+    "Global pot paused since <date>".
+    """
+    release = json.loads((dist/'releases/model-pots.json').read_text())
+    live = {m['id']: m['name'] for m in release['models'] if m['status'] == 'live'}
+    paused = {}
+    for model in release['models']:
+        note = model.get('notes','')
+        found = re.match('Global pot paused since '+DATE, note)
+        if found and model['id'] in live: paused[model['id']] = found.groups()
+        elif model['id'] in live and 'paused' in note.lower():
+            raise ValueError('model-pots.json: '+model['id']+' note must start with "Global pot paused since <date>"')
+    def named(text, source):
+        ids = set()
+        for name in re.split(r', | and ', text):
+            hits = [i for i,full in live.items() if name == i or full == name or full.startswith(name+' ')]
+            if len(hits) != 1: raise ValueError(source+': cannot match paused pot "'+name+'" to one live model in model-pots.json')
+            ids.add(hits[0])
+        return ids
+    def check(source, text):
+        found = list(POT_PAUSE.finditer(text))
+        for match in found:
+            count, names, day, year = match.groups()
+            ids = named(names, source) if names else set(live)
+            if ids != set(paused):
+                raise ValueError(source+' says paused: '+', '.join(sorted(ids))+'; model-pots.json says paused: '+(', '.join(sorted(paused)) or 'none'))
+            if (count or '').lower() in COUNTS and COUNTS[count.lower()] != len(ids):
+                raise ValueError(source+' counts '+count+' paused Global pots; model-pots.json has '+str(len(ids)))
+            if day and (day, year) not in paused.values():
+                raise ValueError(source+' dates the pause '+day+' '+year+'; model-pots.json does not')
+        if paused and not found: raise ValueError(source+' does not say that Global pots are paused; model-pots.json does')
+        if paused and POT_OPEN.search(text): raise ValueError(source+' calls Global pots open; model-pots.json has paused ones')
+        return any(match.group(2) for match in found)
+    check('model-pots.json status notes', release['status']['notes'])
+    listed = []
+    for name in POT_PAGES:
+        text = html.unescape(re.sub(r'<[^>]+>','',(dist/name).read_text()))
+        listed.append(check(name, text))
+    if paused and not any(listed): raise ValueError('No page names the paused Global pots')
+
+if __name__ == '__main__':
+    build()
+    check_pot_status(DIST)
