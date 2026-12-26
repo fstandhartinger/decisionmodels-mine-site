@@ -51,14 +51,14 @@ Run the kit's read-only check (section 6, step 1) or, if you cannot run commands
 | `s1-lite` | Plumb-4B, 8-bit GGUF (4.48 GB), llama.cpp | NVIDIA GPU with **≥ 8 GB**, including Jetson Orin (8 GB or more) | small-GPU tier 15 % |
 | `s1-cpu` | Gutsy 0.8B, 8-bit GGUF (0.81 GB), llama.cpp | any x86-64 CPU with AVX2 or an ARMv8.2 CPU, 4+ cores, 4 GB RAM | CPU tier 5 % |
 
-The four pools in this table describe the legacy bridge kit. For the current rules and model-specific hardware, use the [Inference Mining v2 guide](https://reax.co/mining/v2/) and the model-pot manifest linked above.
+**These four pools ended on Friday, 11 December 2026 at 14:00 UTC.** The table describes the legacy practice kit only. Do not suggest renting or buying hardware or registering a hotkey for them. For the current rules and model-specific hardware, use the [Inference Mining v2 guide](https://reax.co/mining/v2/) and the model-pot manifest linked above.
 
-Verdicts to give, in plain words:
+Verdicts to give, in plain words. Always add: "The four legacy pools ended on Friday, 11 December 2026 at 14:00 UTC and the Global model pots are paused. This setup is for local practice."
 
 - **NVIDIA GPU with 48 GB or more:** s1-pro uses mammoth-1. The RTX PRO 6000 Blackwell Server Edition is the only measured card; run reax-selfcheck --model s1-pro on other cards and require PASS. Do not claim H100 or other cards are measured.
-- **NVIDIA 24 GB or more** (RTX 3090, RTX 4090, RTX 5090, RTX A6000, L40S, A100, H100, H200, RTX PRO 6000, B200, B300 …), Linux or WSL2, driver R580+: "This machine can mine the s1-fast pool." Measured speed on the validator's reference path: RTX 3090 ≈ 27, RTX 4090 ≈ 30, RTX 5090 ≈ 42, L40S ≈ 31, RTX A6000 ≈ 19, RTX PRO 6000 ≈ 56, H100 ≈ 61 decisions/s. A round asks for 8 decisions and gives full speed credit at 0.5 s, so every measured card is fast enough; network latency to validators matters more than a bigger GPU. Cards not in that measured list (A100, H200, B200, B300, L4 …) should work but run the kit's calibration self-check first.
-- **NVIDIA 8–23 GB** (RTX 4080, 4070 Ti Super, 5080, laptop GPUs, Jetson Orin with 8 GB or more): "This machine can mine the s1-lite pool, not s1-fast." Small-GPU and Jetson hardware is not yet calibrated on real hardware; say so. The Orin Nano 4 GB is too small.
-- **No NVIDIA GPU, or AMD, Intel** with a Linux x86-64 CPU with AVX2 or an aarch64 Linux CPU (ARMv8.2+; not tested on macOS), 4+ cores and 4 GB RAM: "This machine can mine the s1-cpu pool", at the lowest tier. It can also be the controller for a remote NVIDIA server if the person wants a GPU pool.
+- **NVIDIA 24 GB or more** (RTX 3090, RTX 4090, RTX 5090, RTX A6000, L40S, A100, H100, H200, RTX PRO 6000, B200, B300 …), Linux or WSL2, driver R580+: "This machine can run the legacy s1-fast practice setup." Measured speed on the validator's reference path: RTX 3090 ≈ 27, RTX 4090 ≈ 30, RTX 5090 ≈ 42, L40S ≈ 31, RTX A6000 ≈ 19, RTX PRO 6000 ≈ 56, H100 ≈ 61 decisions/s. A round asks for 8 decisions and gives full speed credit at 0.5 s, so every measured card is fast enough; network latency to validators matters more than a bigger GPU. Cards not in that measured list (A100, H200, B200, B300, L4 …) should work but run the kit's calibration self-check first.
+- **NVIDIA 8–23 GB** (RTX 4080, 4070 Ti Super, 5080, laptop GPUs, Jetson Orin with 8 GB or more): "This machine can run the legacy s1-lite practice setup, not s1-fast." Small-GPU and Jetson hardware is not yet calibrated on real hardware; say so. The Orin Nano 4 GB is too small.
+- **No NVIDIA GPU, or AMD, Intel** with a Linux x86-64 CPU with AVX2 or an aarch64 Linux CPU (ARMv8.2+; not tested on macOS), 4+ cores and 4 GB RAM: "This machine can run the legacy s1-cpu practice setup." It can also be the controller for a remote NVIDIA server if the person wants a GPU pool.
 - **Less than 4 cores or 4 GB RAM**: "This machine cannot mine this release." Offer a rented server ([/rent.md](/rent.md)).
 - **Other quantised builds do not help.** Each pool requires its exact pinned weights (bf16 for s1-fast and s1-pro, the pinned Q8_0 GGUF for s1-lite and s1-cpu) in the pinned runtime image. Any other quantisation gives different answers and is scored badly or struck.
 - **One hotkey (UID) = one port; each model serves one pool** (since chain block 9331987, about 13:00 UTC on 21 October 2026, one hotkey can carry several models behind one port plus one competition entry; see [hardware](/hardware#several-models-and-a-competition-entry-on-one-hotkey-from-block-9331987)). A server with 8 GPUs can run up to 8 miners, each with its own hotkey, registration and port. Inside a pool the weight is score × verified capacity, capped at the pool target, measured by surprise load probes on all UIDs of the pool at once; many hotkeys on one machine share its throughput and add nothing, while one hotkey with more GPUs behind it counts more, up to the target.
@@ -102,6 +102,8 @@ Explain the ordered steps, who does what (agent or person) and the open blockers
 Nova Wallet (phone) and the Polkadot.js extension also hold Bittensor accounts. A Ledger hardware wallet gives stronger protection for the keys.
 
 **Step 4 — install (when setup is open).**
+
+The legacy pools below ended on 11 December 2026 at 14:00 UTC. Do not run a mainnet install for them. To practise, use a local chain (`./reaxctl plan --mode localnet --json`).
 
 ```bash
 ./reaxctl install --mode mainnet --pool s1-fast --yes --json --confirm-mainnet

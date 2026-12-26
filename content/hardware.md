@@ -9,7 +9,7 @@ Kit 0.1.9 is the bundled legacy practice kit (it includes the legacy mammoth-1 s
 [Mammoth runtime and self-check guide](https://github.com/reaxlabs/reax-subnet/blob/v1.2.0-rc11.post8.1-kit1/docs/MINER.md#s1-pro-switches-from-rune-to-mammoth-1-on-fri-30-oct-2026-0900-utc-release-120rc11post81)
 
 
-A REAX miner serves one pinned model exactly as the validators run it. Validators compare answers with their own reference run, so the machine has to run the **exact pinned weights in the pinned runtime image**. The legacy bridge used four pools, from a 48 GB datacenter GPU down to a plain CPU. The table below shows those legacy requirements; its s1-pro row uses mammoth-1 (manifest 3f3558e583b0a1d6), effective since 30 October 2026 at 09:00 UTC. Each model serves one pool, and a single-model hotkey commits to it as `reax-s1/1:<pool>:<manifest_id>`; the miner CLI does this for you. Since block 9331987 (about 13:00 UTC on 21 October 2026) one hotkey can carry several models plus one competition entry, see [below](#several-models-and-a-competition-entry-on-one-hotkey-from-block-9331987).
+A REAX miner serves one pinned model exactly as the validators run it. Validators compare answers with their own reference run, so the machine has to run the **exact pinned weights in the pinned runtime image**. The legacy bridge used four pools, which ended on 11 December 2026 at 14:00 UTC, from a 48 GB datacenter GPU down to a plain CPU. The table below shows those legacy requirements; its s1-pro row uses mammoth-1 (manifest 3f3558e583b0a1d6), effective since 30 October 2026 at 09:00 UTC. Each model serves one pool, and a single-model hotkey commits to it as `reax-s1/1:<pool>:<manifest_id>`; the miner CLI does this for you. Since block 9331987 (about 13:00 UTC on 21 October 2026) one hotkey can carry several models plus one competition entry, see [below](#several-models-and-a-competition-entry-on-one-hotkey-from-block-9331987).
 
 ## Legacy bridge hardware
 
@@ -29,7 +29,7 @@ Tiers, shares and targets change with a release. Changes take effect when we pub
 
 Common to the GPU pools: Linux x86_64 (WSL2 conditional), 4 CPU cores, 32 GB RAM, Docker + NVIDIA container toolkit, public IP with inbound TCP 8091, synchronised clock. Free disk per pool: `s1-fast` 20 GB, `s1-pro` 100 GB, `s1-lite` 8 GB, `s1-cpu` 3 GB.
 
-Is the fast model easy to run at home? **Yes, if you have a 24 GB NVIDIA card** such as an RTX 3090, 4090 or 5090. With a smaller NVIDIA card (8 GB or more) or no GPU, use `s1-lite` or `s1-cpu`. Apple, AMD and Intel GPUs are not used; the GPU runtimes are pinned CUDA builds.
+Is the fast model easy to run at home for local practice? **Yes, if you have a 24 GB NVIDIA card** such as an RTX 3090, 4090 or 5090. With a smaller NVIDIA card (8 GB or more) or no GPU, practise with `s1-lite` or `s1-cpu`. Apple, AMD and Intel GPUs are not used; the GPU runtimes are pinned CUDA builds.
 
 Release 1.2.0rc11.post8.1-kit1 uses these single-backend miner defaults so capacity probes can measure the full speed:
 
