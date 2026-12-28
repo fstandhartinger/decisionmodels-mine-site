@@ -24,7 +24,7 @@ Decision Models serves inference in the EU under a data-processing agreement (DP
 3. **Qualify the setup.** We verify the operator and EU site, bind its serving key, and check attestation, answer quality and capacity for the agreed configuration.
 4. **Admit eligible traffic.** Routing to an approved operator and model can begin once the applicable customer notice or authorisation and routing checks are complete.
 
-Under [Rule 8](https://reax.co/mining/v2/#rules), the EU TEE base rate is 1.75 α per verified, attested GPU-hour, adjusted by the measured quality factor and subject to the shared EU inference cap. The operator agreement sets the applicable terms and start.
+Under [Rule 8](https://reax.co/mining/v2/#rules), the EU TEE base rate is 1.45 α per verified, attested GPU-hour (since 24 December 2026, 00:00 UTC; 1.75 α up to and including 23 December), adjusted by the measured quality factor and subject to the shared EU inference cap. The operator agreement sets the applicable terms and start.
 
 ## EU AI Act: what it means for an EU miner
 
